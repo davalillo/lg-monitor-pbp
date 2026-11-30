@@ -28,6 +28,9 @@ jobs:
       - name: Lint
         run: ruff check .
 
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
       - name: Byte-compile the sources
         run: python -m compileall -q lg_mode.py lg_serial_probe.py
 

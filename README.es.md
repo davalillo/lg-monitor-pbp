@@ -261,11 +261,18 @@ resueltos:
    silencio. Por eso las entradas de las dos ventanas se fijan siempre de forma
    explícita.
 2. **Los compositores no re-sondean un conector tras un cambio de EDID.** Se
-   quedan con una lista de modos obsoleta. Las salidas se apagan y encienden, y
-   cada propiedad se fija explícitamente: `on`, `scale`, `mode`, `position`.
+   quedan con una lista de modos obsoleta que ya responde «sí, tengo un modo»,
+   así que preguntar no basta: la salida se apaga y se enciende de verdad y cada
+   propiedad se fija explícitamente: `on`, `scale`, `mode`, `position`.
 3. **Los shells de escritorio reaplican su propio perfil de salidas durante el
    cambio.** Una sola pasada no basta, así que la herramienta converge (aplica,
-   espera, verifica, repite) y después vigila 20 s corrigiendo lo que reaparezca.
+   espera, verifica, repite), vigila 20 s y verifica el estado final antes de dar
+   el cambio por bueno. DMS va más lejos: solo aplica `off` a una salida que su
+   propio estado marca como deshabilitada, así que una salida apagada solo en
+   niri reaparece en la siguiente reaplicación. La herramienta escribe también esa
+   decisión en el estado de DMS (`~/.local/state/dms/session.json`) y comprueba
+   que se mantuvo; `sync_dms = false` en `[layout]` lo desactiva y deja el
+   encendido y apagado solo en manos de niri.
 4. **Una salida librada a la colocación automática puede acabar fuera de pantalla.**
    Si el escritorio reactiva una salida deshabilitada mientras el panel está en
    modo de entrada única, las posiciones se solapan y el compositor la mueve más

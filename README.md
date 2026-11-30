@@ -252,11 +252,17 @@ Four real problems showed up while building this, and each is handled:
    `PBP on` + `input` sequence silently loses one of your two sources. Both
    window inputs are therefore always set explicitly.
 2. **Compositors do not re-probe a connector after an EDID change.** They keep a
-   stale mode list. Outputs are toggled off/on and every property is set
+   stale mode list that already answers "yes, I have a mode", so asking is not
+   enough: the output is toggled off/on for real and every property is set
    explicitly: `on`, `scale`, `mode`, `position`.
 3. **Desktop shells re-apply their own output profile during the churn.** A
-   single pass is not enough, so the tool converges (apply, wait, verify, repeat)
-   and then watches for 20 s, correcting anything that comes back.
+   single pass is not enough, so the tool converges (apply, wait, verify, repeat),
+   watches for 20 s, and verifies the final state before reporting success.
+   DMS goes one step further: it only applies `off` to an output its own state
+   marks as disabled, so an output turned off in niri alone comes back on the
+   next re-application. The tool writes that decision into DMS's state
+   (`~/.local/state/dms/session.json`) and confirms it held; `sync_dms = false`
+   in `[layout]` opts out and leaves enable/disable to niri only.
 4. **An output left to automatic placement can land off-screen.** If the desktop
    re-enables a disabled output while the panel is in single-input mode, the
    positions overlap and the compositor moves it past the visible edge, taking

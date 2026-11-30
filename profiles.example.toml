@@ -35,8 +35,17 @@
 #     origin = [2048, 0]     # esquina superior izquierda del bloque
 #
 # Segundos de vigilancia después de cambiar: el escritorio reaplica su perfil
-# durante el cambio de EDID y conviene corregirlo en el momento.
+# durante el cambio de EDID y conviene corregirlo en el momento. Al terminar la
+# vigilancia el estado se verifica: si una salida no se mantuvo, el perfil falla
+# en vez de dar el cambio por bueno.
 #     guard_seconds = 20
+#
+# Decisión de encendido y apagado. DMS solo aplica «off» a las salidas que su
+# propio estado marca como deshabilitadas, así que apagar una salida solo en niri
+# no se sostiene: su siguiente reaplicación la vuelve a encender. El programa
+# escribe también esa decisión en el estado de DMS y comprueba que se mantuvo.
+# Desactívalo si prefieres que el encendido y apagado dependan únicamente de niri.
+#     sync_dms = true
 [layout]
 
 # Un único lienzo con una entrada a pantalla completa.
